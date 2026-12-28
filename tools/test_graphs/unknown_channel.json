@@ -1,0 +1,5 @@
+{
+  "thread_pool_size": 1,
+  "channels": [{"name": "ticks", "size": 10}],
+  "modules": [{"name": "doubler", "config": "", "inputs": ["tikcs"], "outputs": {}}]
+}
