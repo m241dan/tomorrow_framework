@@ -1,0 +1,52 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {"major": 3, "minor": 28, "patch": 0},
+  "configurePresets": [
+    {
+      "name": "default",
+      "displayName": "Debug build with the system compiler",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "gcc-14",
+      "displayName": "Debug build with GCC 14",
+      "inherits": "default",
+      "cacheVariables": {"CMAKE_C_COMPILER": "gcc-14", "CMAKE_CXX_COMPILER": "g++-14"}
+    },
+    {
+      "name": "clang-19",
+      "displayName": "Debug build with Clang 19",
+      "inherits": "default",
+      "cacheVariables": {"CMAKE_C_COMPILER": "clang-19", "CMAKE_CXX_COMPILER": "clang++-19"}
+    }
+  ],
+  "buildPresets": [
+    {"name": "default", "configurePreset": "default"},
+    {"name": "gcc-14", "configurePreset": "gcc-14"},
+    {"name": "clang-19", "configurePreset": "clang-19"}
+  ],
+  "testPresets": [
+    {"name": "default", "configurePreset": "default", "output": {"outputOnFailure": true}},
+    {"name": "gcc-14", "configurePreset": "gcc-14", "output": {"outputOnFailure": true}},
+    {"name": "clang-19", "configurePreset": "clang-19", "output": {"outputOnFailure": true}}
+  ],
+  "workflowPresets": [
+    {
+      "name": "default",
+      "steps": [{"type": "configure", "name": "default"}, {"type": "build", "name": "default"}, {"type": "test", "name": "default"}]
+    },
+    {
+      "name": "gcc-14",
+      "steps": [{"type": "configure", "name": "gcc-14"}, {"type": "build", "name": "gcc-14"}, {"type": "test", "name": "gcc-14"}]
+    },
+    {
+      "name": "clang-19",
+      "steps": [{"type": "configure", "name": "clang-19"}, {"type": "build", "name": "clang-19"}, {"type": "test", "name": "clang-19"}]
+    }
+  ]
+}

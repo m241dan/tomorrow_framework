@@ -1,0 +1,15 @@
+{
+  "thread_pool_size": 1,
+  "channels": [
+    {"name": "numbers", "size": 10},
+    {"name": "doubled", "size": 10}
+  ],
+  "modules": [
+    {
+      "name": "doubler",
+      "config": "",
+      "inputs": ["numbers"],
+      "outputs": {"1": "doubled"}
+    }
+  ]
+}

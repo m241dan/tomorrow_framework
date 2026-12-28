@@ -4,6 +4,7 @@
 #include "tomorrow_framework/channels.hpp"
 #include "tomorrow_framework/concepts.hpp"
 #include "tomorrow_framework/generic_module_data.hpp"
+#include "tomorrow_framework/handler_checks.hpp"
 
 #include "boost/asio/co_spawn.hpp"
 #include "boost/asio/detached.hpp"
@@ -13,8 +14,10 @@
 namespace tmrw {
 
 template<typename EventHandler, valid_input_events InputEvents>
-    requires supports_events<EventHandler, InputEvents>
 struct AsioProcessor {
+    // Checked here instead of in a requires clause, so a mistake produces an error that says how to fix it.
+    static_assert(detail::handles_events<EventHandler, InputEvents>::value);
+
     using EventHandler_t = EventHandler;
     using InputEvents_t = InputEvents;
     static constexpr auto number_of_input_events = std::tuple_size_v<InputEvents>;

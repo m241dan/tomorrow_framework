@@ -3,6 +3,9 @@ cmake_minimum_required(VERSION 3.28)
 project(tomorrow_framework)
 
 set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF) # we have no C++ modules, and scanning needs clang-scan-deps with Clang
+
+include(cmake/CheckCompiler.cmake)
 
 # download CPM.cmake
 
@@ -18,6 +21,7 @@ CPMAddPackage(
     NAME Boost
     VERSION 1.86.0
     URL https://github.com/boostorg/boost/releases/download/boost-1.86.0/boost-1.86.0-cmake.tar.xz
+    EXCLUDE_FROM_ALL YES # only build the Boost libraries that our targets link
     OPTIONS "BOOST_ENABLE_CMAKE ON"
 )
 CPMAddPackage("gh:fmtlib/fmt#11.1.0")
@@ -32,4 +36,9 @@ add_subdirectory(src)
 
 if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME AND BUILD_TESTING)
     add_subdirectory(test)
+endif()
+
+if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
+    add_subdirectory(tools)
+    add_subdirectory(examples)
 endif()

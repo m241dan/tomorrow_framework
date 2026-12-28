@@ -1,0 +1,4 @@
+{
+  "thread_pool_size": 1,
+  "channels": [{"name": "ticks", "sized": 10}]
+}
