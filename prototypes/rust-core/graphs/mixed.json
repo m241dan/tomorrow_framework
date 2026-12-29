@@ -1,0 +1,20 @@
+{
+  "time": {"mode": "operations", "rate_hz": 1000},
+  "channels": [
+    {"name": "cpp ticks", "size": 1},
+    {"name": "rust ticks", "size": 1},
+    {"name": "samples", "size": 2},
+    {"name": "relayed", "size": 1},
+    {"name": "heights", "size": 1},
+    {"name": "plain ticks", "size": 1}
+  ],
+  "modules": [
+    {"name": "cpp timer", "type": "cpp.timer", "config": {"period_ms": 10}, "outputs": {"1": ["cpp ticks", "plain ticks"]}},
+    {"name": "rust timer", "type": "rust.timer", "config": {"period_ms": 5}, "outputs": {"1": ["rust ticks"]}},
+    {"name": "third timer", "type": "cpp.timer", "config": {"period_ms": 20}, "outputs": {"1": ["rust ticks"]}},
+    {"name": "burst", "type": "rust.burst", "inputs": ["rust ticks"], "outputs": {"1": ["samples", "samples", "samples"]}},
+    {"name": "fall", "type": "cpp.fall", "inputs": ["cpp ticks"], "outputs": {"1": ["heights"]}},
+    {"name": "relay", "type": "cpp.relay", "inputs": ["samples"], "outputs": {"1": ["relayed"]}},
+    {"name": "digest", "type": "rust.digest", "config": {"until": 5000}, "inputs": ["relayed", "heights", "plain ticks"], "outputs": {"1": ["tmrw.stop"]}}
+  ]
+}

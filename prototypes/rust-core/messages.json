@@ -1,0 +1,6 @@
+{
+  "structs": [
+    {"name": "Sample", "fields": [["seq", "u64"], ["value", "f64"]]},
+    {"name": "Reading", "fields": [["seq", "u64"], ["sensor", "string"], ["values", "vec<f64>"]]}
+  ]
+}
